@@ -1,0 +1,17 @@
+name: echo-fanout-named
+nodes:
+  - id: a
+    agent: echo-agent:0.1.0
+    input: { branch: "A" }
+    check: true
+
+  - id: b
+    agent: echo-agent:0.1.0
+    input: { branch: "B" }
+    check: true
+
+  - id: join
+    agent: echo-agent:0.1.0
+    deps: [a, b]
+    input: { tag: "joined" }
+    check: true

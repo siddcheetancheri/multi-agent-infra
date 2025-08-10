@@ -1,0 +1,17 @@
+name: echo-fanout
+nodes:
+  # two parallel nodes (no deps)
+  - id: a
+    url: http://127.0.0.1:8010
+    input: { branch: "A" }
+
+  - id: b
+    url: http://127.0.0.1:8010
+    input: { branch: "B" }
+
+  # join node depends on both a and b
+  - id: join
+    url: http://127.0.0.1:8010
+    deps: [a, b]
+    # payload will include prev_outputs: {a: <out>, b: <out>}
+    input: { tag: "joined" }

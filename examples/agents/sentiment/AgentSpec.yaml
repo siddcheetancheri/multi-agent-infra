@@ -1,0 +1,9 @@
+name: demo-sentiment
+version: 0.1.0
+runtime: python
+entry: examples.agents.sentiment.app.main:app
+port: 8002
+description: Demo sentiment agent (stubbed)
+inputs:  { input: any }
+outputs: { output: any }
+tags: [demo, sentiment]

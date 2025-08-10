@@ -1,0 +1,9 @@
+name: demo-market-data
+version: 0.1.0
+runtime: python
+entry: examples.agents.market_data.app.main:app
+port: 8001
+description: Demo market-data agent (stubbed)
+inputs:  { input: any }
+outputs: { output: any }
+tags: [demo, market]

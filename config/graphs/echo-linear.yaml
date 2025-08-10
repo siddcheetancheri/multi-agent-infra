@@ -1,0 +1,12 @@
+name: echo-linear
+# Each node: call a compliant agent URL with payload.
+# The runner passes the previous node's output as "prev" into the next node by default.
+nodes:
+  - id: echo1
+    url: http://127.0.0.1:8010
+    input: { msg: "hello from node1" }
+
+  - id: echo2
+    url: http://127.0.0.1:8010
+    # payload to node2 will be: { prev: <echo1.output>, **input }
+    input: { tag: "second-hop" }

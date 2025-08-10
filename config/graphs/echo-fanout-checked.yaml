@@ -1,0 +1,17 @@
+name: echo-fanout-checked
+nodes:
+  - id: a
+    url: http://127.0.0.1:8010
+    input: { branch: "A" }
+    check: true
+
+  - id: b
+    url: http://127.0.0.1:8010
+    input: { branch: "B" }
+    check: true
+
+  - id: join
+    url: http://127.0.0.1:8010
+    deps: [a, b]
+    input: { tag: "joined" }
+    check: true
